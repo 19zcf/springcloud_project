@@ -1,0 +1,47 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: cart-service
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/hm-cart?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  cloud:
+    nacos:
+      server-addr: localhost:8849
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+logging:
+  level:
+    com.heima: debug
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  file:
+    path: "logs/${spring.application.name}"
+knife4j:
+  enable: true
+  openapi:
+    title: 购物车管理接口
+    description: "购物车管理接口文档"
+    email: 15880087257@163.com
+    concat: zcf
+    url: https://www.baidu.cn
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.heima.controller
+feign:
+  okhttp:
+    enabled: true
